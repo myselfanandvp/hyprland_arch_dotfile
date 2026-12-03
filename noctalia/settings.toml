@@ -6,11 +6,14 @@ reserve_space = false
 smart_auto_hide = true
 
 [dock]
+enabled = true
 icon_size = 24
 launcher_custom_image_colorize = true
 magnification = false
 pinned = [ "brave-browser", "firefox", "kitty", "dev.noctalia.luciole", "dev.zed.Zed" ]
 radius_bottom_right = 6
+reserve_space = false
+smart_auto_hide = true
 
 [lockscreen_widgets]
 enabled = false
@@ -126,3 +129,9 @@ directory = "/home/anand/Pictures/Wallpapers"
 
     [wallpaper.monitors.eDP-1]
     path = "/home/anand/Pictures/Wallpapers/roronoa-zoro-neon-swords-dark-desktop-wallpaper-variant_1k.jpg"
+
+[widget.control-center]
+glyph = "settings-2"
+
+[widget.launcher]
+glyph = "hyprland"

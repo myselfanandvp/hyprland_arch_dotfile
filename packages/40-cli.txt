@@ -1,0 +1,16 @@
+# cli tools
+eza
+bat
+fd
+ripgrep
+fzf
+yazi
+btop
+fastfetch
+lazygit
+lazydocker
+tealdeer
+hwinfo
+pacman-contrib
+reflector
+topgrade

@@ -1,0 +1,13 @@
+# terminals, shell, editors
+kitty
+ghostty
+alacritty
+wezterm
+fish
+starship
+tmux
+herdr-bin
+neovim
+helix
+zed
+visual-studio-code-bin

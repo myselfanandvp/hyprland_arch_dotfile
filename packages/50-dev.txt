@@ -1,0 +1,7 @@
+# dev
+nodejs
+npm
+python
+ruff
+docker
+docker-compose

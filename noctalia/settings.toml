@@ -1,5 +1,10 @@
 config_version = 20
 
+[bar.default]
+layer = "auto"
+reserve_space = false
+smart_auto_hide = true
+
 [dock]
 icon_size = 24
 launcher_custom_image_colorize = true

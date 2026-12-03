@@ -1,3 +1,7 @@
 node_modules/
 *.bak
 *.log
+
+# machine-specific state
+config/fish/fish_variables
+config/hypr/conf/local.lua

@@ -1,0 +1,9 @@
+# audio, network, power
+pipewire
+pipewire-pulse
+wireplumber
+networkmanager
+bluez
+bluez-utils
+upower
+power-profiles-daemon

@@ -1,0 +1,7 @@
+require("conf.binds.zoom")
+require("conf.binds.apps")
+require("conf.binds.display")
+require("conf.binds.windows")
+require("conf.binds.workspaces")
+require("conf.binds.media")
+require("conf.binds.noctalia")

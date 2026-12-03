@@ -1,5 +1,38 @@
 # Hyprland + Noctalia dotfiles (Arch)
 
+## Layout
+
+```
+install.sh          entry point
+config/<app>/       linked to ~/.config/<app>
+noctalia/           Noctalia GUI settings
+packages/NN-*.txt   package lists by category
+scripts/            packages, link, services, sync, autosync, check
+  lib/common.sh     shared shell helpers
+config/hypr/conf/   vars, lib, monitors, input, appearance, animations, layouts
+  binds/            key bindings by topic
+  rules/            window, layer and workspace rules
+config/fish/        conf.d/ (startup, numbered) and functions/ (one per file)
+```
+
+## Adding things
+
+| To add | Do this |
+|---|---|
+| a new app's config | put it in `config/<app>/`, run `./scripts/link.sh` |
+| a package | add a line to a file in `packages/` |
+| a key binding | edit the matching file in `config/hypr/conf/binds/` |
+| a default app or monitor name | edit `config/hypr/conf/vars.lua` |
+| a floating pop-up | add a row in `config/hypr/conf/rules/windows.lua` |
+| per-machine Hyprland tweaks | create `config/hypr/conf/local.lua` |
+
+Run `./scripts/check.sh` before committing.
+
+## Upgrading from the old layout
+
+After pulling, run `./scripts/link.sh` and `./scripts/autosync.sh` again. Untracked files
+left under `config/.config/` (for example `fish_variables`) can be moved to `config/`.
+
 ## Fresh install
 
 ```sh
@@ -18,8 +51,8 @@ Replaced files are moved to `~/.dotfiles-backup/`.
 
 | Repo | System |
 |---|---|
-| `config/.config/*` | `~/.config/*` |
-| `config/settings.toml` | `~/.local/state/noctalia/settings.toml` |
+| `config/*` | `~/.config/*` |
+| `noctalia/settings.toml` | `~/.local/state/noctalia/settings.toml` |
 
 ## Git tracking
 
@@ -36,7 +69,7 @@ git config --global user.email "you@example.com"
 
 ```sh
 ./scripts/sync.sh              # sync Noctalia files now
-./scripts/sync.sh --all        # sync all config changes
+./scripts/sync.sh --all        # sync all config, package and script changes
 ./scripts/autosync.sh --off    # disable auto-sync
 journalctl --user -u dotsync   # logs
 ```

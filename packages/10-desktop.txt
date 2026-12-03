@@ -1,0 +1,17 @@
+# hyprland + noctalia
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+noctalia
+hyprpicker
+hyprshot
+rofi
+cliphist
+wl-clipboard
+swayosd
+brightnessctl
+playerctl
+libnotify
+qt5-wayland
+qt6-wayland
+qt6ct

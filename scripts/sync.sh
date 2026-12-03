@@ -2,7 +2,7 @@
 # Commit and push dotfile changes.
 #
 #   ./scripts/sync.sh          Noctalia settings and the theme files it generates
-#   ./scripts/sync.sh --all    every change under config/ and packages/
+#   ./scripts/sync.sh --all    every change under config/, noctalia/, packages/, scripts/
 set -euo pipefail
 
 REPO="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -13,17 +13,17 @@ exec 9>"$(git rev-parse --git-dir)/dotsync.lock"
 flock 9
 
 NOCTALIA_FILES=(
-    config/settings.toml
-    config/.config/hypr/noctalia.lua
-    config/.config/kitty/themes/noctalia.conf
-    config/.config/alacritty/themes/noctalia.toml
-    config/.config/ghostty/themes/noctalia
-    config/.config/helix/themes/noctalia.toml
-    config/.config/starship.toml
+    noctalia/settings.toml
+    config/hypr/noctalia.lua
+    config/kitty/themes/noctalia.conf
+    config/alacritty/themes/noctalia.toml
+    config/ghostty/themes/noctalia
+    config/helix/themes/noctalia.toml
+    config/starship.toml
 )
 
 if [[ ${1:-} == --all ]]; then
-    paths=(config packages)
+    paths=(config noctalia packages scripts)
     msg="dotfiles: update"
 else
     paths=()

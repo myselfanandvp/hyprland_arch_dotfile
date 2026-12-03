@@ -7,21 +7,19 @@
 #   ./scripts/link.sh --dry-run   only print what would happen
 set -euo pipefail
 
-REPO="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
-STATE_HOME="${NOCTALIA_STATE_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}}"
+# shellcheck source=scripts/lib/common.sh
+source "$(dirname -- "${BASH_SOURCE[0]}")/lib/common.sh"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)-$$"
-DRY=0 ADOPT=0
+ADOPT=0
 
 for arg in "$@"; do
+    # shellcheck disable=SC2034 # DRY is exported by lib/common.sh
     case $arg in
         --dry-run) DRY=1 ;;
         --adopt) ADOPT=1 ;;
         *) echo "unknown option: $arg" >&2; exit 2 ;;
     esac
 done
-
-run() { if ((DRY)); then echo "  would: $*"; else "$@"; fi; }
 
 link() {
     local src=$1 dst=$2
@@ -40,15 +38,16 @@ link() {
     run ln -s -- "$src" "$dst"
 }
 
-# Everything in config/.config (folders and single files) goes to ~/.config
+# Every folder or file in config/ goes to ~/.config
 shopt -s nullglob dotglob
-for src in "$REPO"/config/.config/*; do
+for src in "$REPO"/config/*; do
+    [[ ${src##*/} == .config ]] && continue # leftovers from the old layout
     link "$src" "$CONFIG_HOME/$(basename -- "$src")"
 done
 
 # Noctalia GUI settings. Noctalia writes through the symlink into the repo.
 LIVE="$STATE_HOME/noctalia/settings.toml"
-TRACKED="$REPO/config/settings.toml"
+TRACKED="$REPO/noctalia/settings.toml"
 if ((ADOPT)) && [[ -f $LIVE && ! -L $LIVE ]]; then
     echo "adopt   $LIVE -> $TRACKED"
     run cp -- "$LIVE" "$TRACKED"

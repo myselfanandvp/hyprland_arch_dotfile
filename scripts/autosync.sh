@@ -29,8 +29,8 @@ cat > "$UNITS/dotsync.path" <<UNIT
 Description=Watch Noctalia settings
 
 [Path]
-PathChanged=$REPO/config/settings.toml
-PathChanged=$REPO/config/.config/hypr/noctalia.lua
+PathChanged=$REPO/noctalia/settings.toml
+PathChanged=$REPO/config/hypr/noctalia.lua
 
 [Install]
 WantedBy=default.target

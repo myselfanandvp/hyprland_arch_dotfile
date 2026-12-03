@@ -1,0 +1,11 @@
+# apps
+google-chrome
+brave-bin
+firefox
+thunderbird
+luciole
+mpv
+yt-dlp
+zathura
+zathura-pdf-mupdf
+telegram-desktop

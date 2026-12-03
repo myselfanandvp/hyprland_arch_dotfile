@@ -98,7 +98,7 @@ polkit_agent = true
 builtin = "Tokyo-Night"
 community_palette = "Catppuccin Mocha Sapphire"
 mode = "dark"
-source = "builtin"
+source = "community"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]

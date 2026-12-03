@@ -33,14 +33,26 @@ Run `./scripts/check.sh` before committing.
 After pulling, run `./scripts/link.sh` and `./scripts/autosync.sh` again. Untracked files
 left under `config/.config/` (for example `fish_variables`) can be moved to `config/`.
 
-## Fresh install
+## Fresh install (one command)
+
+As your normal user with sudo rights, on a fresh Arch system with network:
 
 ```sh
-sudo pacman -S --needed git
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/myselfanandvp/hyprland_arch_dotfile/main/bootstrap.sh)"
+```
+
+It asks for your password once, installs the packages (including Hyprland, kitty and
+Noctalia), links the dotfiles, sets up SDDM with the
+[qylock](https://github.com/Darkkal44/qylock) winter theme (GPL-3.0), and reboots.
+AUR packages are installed without a PKGBUILD review.
+
+Preview or customise:
+
+```sh
 git clone https://github.com/myselfanandvp/hyprland_arch_dotfile ~/hyprland_arch_dotfile
 cd ~/hyprland_arch_dotfile
-./install.sh --dry-run   # preview
-./install.sh
+./install.sh --dry-run
+./install.sh --no-reboot
 ```
 
 Keep the clone where it is: everything is symlinked to it.
@@ -80,4 +92,4 @@ This repo is public: wallpaper paths and other settings you change are visible.
 
 - Wallpapers and the launcher icon referenced in `settings.toml` are not in this repo.
 - `brotracker` (SUPER+D) and the Helix `js-debug` adapter need manual installation.
-- No display manager is installed.
+- GPU drivers (for example NVIDIA) are not installed.

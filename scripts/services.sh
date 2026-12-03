@@ -11,5 +11,5 @@ done
 
 if command -v fish >/dev/null && [[ ${SHELL:-} != */fish ]]; then
     step "Setting fish as the default shell"
-    run chsh -s "$(command -v fish)" || echo "chsh failed; run it manually"
+    run sudo chsh -s "$(command -v fish)" "$(id -un)" || echo "chsh failed; run it manually"
 fi

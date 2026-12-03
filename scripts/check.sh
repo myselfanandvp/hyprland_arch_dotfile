@@ -8,7 +8,7 @@ fail=0
 have() { command -v "$1" >/dev/null || { echo "skip: $1 not installed"; return 1; }; }
 
 if have shellcheck; then
-    shellcheck -x install.sh scripts/*.sh config/hypr/scripts/*.sh || fail=1
+    shellcheck -x install.sh bootstrap.sh scripts/*.sh config/hypr/scripts/*.sh || fail=1
 fi
 if have luac; then
     while IFS= read -r f; do luac -p "$f" || fail=1; done < <(find config/hypr -name '*.lua')

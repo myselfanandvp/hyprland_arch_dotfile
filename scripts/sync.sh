@@ -23,7 +23,7 @@ NOCTALIA_FILES=(
 )
 
 if [[ ${1:-} == --all ]]; then
-    paths=(config noctalia packages scripts)
+    paths=(config noctalia packages scripts install.sh bootstrap.sh)
     msg="dotfiles: update"
 else
     paths=()

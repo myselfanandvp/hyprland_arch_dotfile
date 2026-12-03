@@ -1,127 +1,191 @@
-# ---- Utility functions (safe to define even in non-interactive shells) ----
-function backup --argument filename
-    cp $filename $filename.bak
+# ~/.config/fish/config.fish  (Arch Linux)
+
+# ============================================================
+#  Environment (all shells)
+# ============================================================
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+set -gx SUDO_EDITOR /usr/bin/nvim
+
+# -g keeps PATH defined by this file; missing directories are skipped.
+# Use $HOME: a quoted "~" is not expanded.
+fish_add_path -g \
+    $HOME/.local/bin \
+    $HOME/.cargo/bin \
+    $HOME/.npm-global/bin \
+    $HOME/.bun/bin \
+    $HOME/go/bin \
+    $HOME/Applications/depot_tools
+
+# ============================================================
+#  Utility functions
+# ============================================================
+function backup --argument-names filename --description 'Copy a file or directory to NAME.bak'
+    if test -z "$filename"
+        echo "usage: backup <file>" >&2
+        return 1
+    end
+    set -l target (string replace -r '/+$' '' -- $filename)
+    command cp -ri -- $target $target.bak
 end
 
-function copy
-    if test (count $argv) -eq 2 -a -d "$argv[1]"
-        command cp -r $argv[1] $argv[2]
+function copy --description 'cp that handles a single source directory'
+    if test (count $argv) -eq 2; and test -d "$argv[1]"
+        command cp -r -- (string replace -r '/+$' '' -- $argv[1]) $argv[2]
     else
         command cp $argv
     end
 end
 
-# Everything below only makes sense for an interactive session
-if status is-interactive
-    # Prompt
-    if type -q starship
-        starship init fish | source
-    end
+# Everything below is for interactive sessions only
+status is-interactive; or return
 
-    # Man page formatting (safe fallback)
-    if type -q bat
-        set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
-    else
-        set -x MANPAGER less
-    end
-    set -x MANROFFOPT -c
+# ============================================================
+#  Shell setup
+# ============================================================
+set -g fish_greeting
 
-    # Load user profile if exists
-    if test -f ~/.fish_profile
-        source ~/.fish_profile
-    end
+# User overrides
+test -f ~/.fish_profile; and source ~/.fish_profile
 
-    # PATH additions
-    fish_add_path "~/.local/bin"
-    fish_add_path "~/.cargo/bin"
-    fish_add_path "~/Applications/depot_tools"
-    fish_add_path "~/.npm-global/bin"
-    fish_add_path "~/.bun/bin"
-    fish_add_path "~/go/bin"
-    fish_add_path "~/.nix-profile/bin"
+# Prompt
+type -q starship; and starship init fish | source
 
-    # ---- History enhancements (!! and !$) ----
-    function __history_previous_command
-        switch (commandline -t)
-            case "!"
-                commandline -t $history[1]
-                commandline -f repaint
-            case "*"
-                commandline -i !
-        end
-    end
-    function __history_previous_command_arguments
-        switch (commandline -t)
-            case "!"
-                commandline -t ""
-                commandline -f history-token-search-backward
-            case "*"
-                commandline -i '$'
-        end
-    end
-    bind ! __history_previous_command
-    bind '$' __history_previous_command_arguments
+# Man pages
+if type -q bat
+    set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+    set -gx MANROFFOPT -c
+else
+    set -gx MANPAGER less
+end
 
-    # Better history timestamps
-    function history
-        builtin history --show-time='%F %T ' $argv
-    end
-
-    # ---- Safer aliases ----
-    if type -q eza
-        alias ls='eza -al --group-directories-first --icons'
-        alias gl='eza -al --group-directories-first --icons --git-repos'
-        alias ll='eza -l --group-directories-first --icons'
-        alias la='eza -a --group-directories-first --icons'
-        alias lt='eza -aT --group-directories-first --icons'
-    else
-        alias ls='ls --color=auto'
-        alias ll='ls -l'
-        alias la='ls -a'
-    end
-    alias ..='cd ..'
-    alias ...='cd ../..'
-    alias grep='grep --color=auto'
-
-    # ---- Misc useful ----
-    alias wget='wget -c'
-    alias tarnow='tar -acf'
-    alias untar='tar -zxvf'
-    alias help="tldr"
-    alias ld="lazydocker"
-    alias nv="nvim"
-    alias yz="yazi ."
-    alias tx="tmux"
-    alias up="topgrade"
-    alias txk="tmux kill-session"
-    alias tl="tmux ls"
-    alias yt="yt-dlp"
-    alias ff="fastfetch"
-    alias hr="herdr"
-    alias q='exit'
-    alias cs='clear'
-    alias updesk="sudo nixos-rebuild switch --flake ~/Nixos_config/nixos/etc/nixos/.#desktop"
-    alias upflake="sudo nix flake update --flake ~/Nixos_config/nixos/etc/nixos/"
-
-    set -gx SUDO_EDITOR /usr/bin/nvim
-    set -gx EDITOR nvim
-
-    # Journal errors (systemd systems)
-    if type -q journalctl
-        alias jctl="journalctl -p 3 -xb"
-    end
-
-    # Hardware info (optional)
-    if type -q hwinfo
-        alias hw='hwinfo --short'
-    end
-
-    # Optional editor
-    if type -q zeditor
-        alias zed="zeditor"
-    end
-
-    # Greeting
-    function fish_greeting
+# ============================================================
+#  History: !! and !$
+# ============================================================
+function __history_previous_command
+    switch (commandline -t)
+        case "!"
+            commandline -t -- $history[1]
+            commandline -f repaint
+        case "*"
+            commandline -i !
     end
 end
+
+function __history_previous_command_arguments
+    switch (commandline -t)
+        case "!"
+            commandline -t ""
+            commandline -f history-token-search-backward
+        case "*"
+            commandline -i '$'
+    end
+end
+
+function fish_user_key_bindings
+    for mode in default insert
+        bind -M $mode ! __history_previous_command
+        bind -M $mode '$' __history_previous_command_arguments
+    end
+    # In vi mode, "default" is normal mode: restore it
+    if test "$fish_key_bindings" = fish_vi_key_bindings
+        bind -M default --erase ! '$'
+    end
+end
+
+# Timestamped history (leaves the built-in `history` command intact)
+function hist --wraps history
+    history --show-time='%F %T ' $argv
+end
+
+# ============================================================
+#  Aliases
+# ============================================================
+if type -q eza
+    alias ls 'eza -al --group-directories-first --icons'
+    alias ll 'eza -l --group-directories-first --icons'
+    alias la 'eza -a --group-directories-first --icons'
+    alias lt 'eza -aT --group-directories-first --icons'
+    alias gl 'eza -al --group-directories-first --icons --git --git-repos'
+else
+    alias ls 'ls --color=auto'
+    alias ll 'ls -l'
+    alias la 'ls -a'
+end
+
+alias .. 'cd ..'
+alias ... 'cd ../..'
+alias grep 'grep --color=auto'
+alias wget 'wget -c'
+alias tarnow 'tar -acf'
+alias untar 'tar -xvf' # detects gz, xz, zst, bz2
+alias q exit
+alias cs clear
+
+# Optional tools: alias only if installed
+type -q tldr; and alias help tldr
+type -q lazydocker; and alias ld lazydocker
+type -q nvim; and alias nv nvim
+type -q yazi; and alias yz 'yazi .'
+type -q yt-dlp; and alias yt yt-dlp
+type -q fastfetch; and alias ff fastfetch
+type -q herdr; and alias hr herdr
+type -q zeditor; and alias zed zeditor
+type -q hwinfo; and alias hw 'hwinfo --short'
+type -q journalctl; and alias jctl 'journalctl -p 3 -xb'
+
+if type -q tmux
+    alias tx tmux
+    alias tl 'tmux ls'
+    alias txk 'tmux kill-session'
+end
+
+# ============================================================
+#  Arch Linux package management
+# ============================================================
+abbr -a pac 'sudo pacman -S'
+abbr -a pacs 'pacman -Ss'
+abbr -a paci 'pacman -Si'
+abbr -a pacq 'pacman -Qs'
+abbr -a pacr 'sudo pacman -Rns'
+abbr -a pacu 'sudo pacman -Syu'
+abbr -a pacown 'pacman -Qo'
+abbr -a paclog 'less /var/log/pacman.log'
+
+# AUR helper: prefer paru, fall back to yay
+for helper in paru yay
+    if type -q $helper
+        abbr -a aur "$helper -S"
+        abbr -a aurs "$helper -Ss"
+        abbr -a auru "$helper -Syu"
+        break
+    end
+end
+
+# Full system upgrade: topgrade if present, else AUR helper, else pacman
+function up --description 'Upgrade the system'
+    if type -q topgrade
+        topgrade $argv
+    else if type -q paru
+        paru -Syu $argv
+    else if type -q yay
+        yay -Syu $argv
+    else
+        sudo pacman -Syu $argv
+    end
+end
+
+function orphans --description 'Review and remove orphaned packages'
+    set -l pkgs (pacman -Qtdq)
+    if test (count $pkgs) -eq 0
+        echo "No orphaned packages."
+        return 0
+    end
+    sudo pacman -Rns $pkgs
+end
+
+# paccache is part of pacman-contrib
+type -q paccache; and alias cleancache 'sudo paccache -rk2'
+
+# reflector refreshes the mirror list
+type -q reflector; and alias mirrors 'sudo reflector --latest 20 --protocol https --sort rate --save /etc/pacman.d/mirrorlist'

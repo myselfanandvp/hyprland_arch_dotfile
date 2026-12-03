@@ -13,6 +13,7 @@ magnification = false
 pinned = [ "brave-browser", "firefox", "kitty", "dev.noctalia.luciole", "dev.zed.Zed" ]
 radius_bottom_right = 6
 reserve_space = false
+show_dots = true
 smart_auto_hide = true
 
 [lockscreen_widgets]

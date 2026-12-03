@@ -78,14 +78,19 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
 [plugins]
 enabled = [ "noctalia/notes" ]
 
-[shell.launcher]
-pinned = []
+[shell]
+polkit_agent = true
+
+    [shell.launcher]
+    layout = "simple"
+    pinned = []
 
 [theme]
-builtin = "Kanagawa"
+builtin = "Tokyo-Night"
 community_palette = "Catppuccin Mocha Sapphire"
 mode = "dark"
 source = "builtin"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "ghostty", "helix", "hyprland", "kcolorscheme", "kitty", "qt", "wezterm" ]
@@ -102,18 +107,17 @@ source = "builtin"
         "yazi"
     ]
 
-[wallpaper.default]
-path = "/home/anand/Pictures/Wallpapers/miles-morales-spider-man-spider-verse-desktop-wallpaper-variant_1k.jpg"
+[wallpaper]
+directory = "/home/anand/Pictures/Wallpapers"
 
-[wallpaper.last]
-path = "/home/anand/Pictures/Wallpapers/miles-morales-spider-man-spider-verse-desktop-wallpaper-variant_1k.jpg"
+    [wallpaper.default]
+    path = "/home/anand/Pictures/Wallpapers/roronoa-zoro-neon-swords-dark-desktop-wallpaper-variant_1k.jpg"
 
-[wallpaper.monitors.HDMI-A-1]
-path = "/home/anand/Pictures/Wallpapers/miles-morales-spider-man-spider-verse-desktop-wallpaper-variant_1k.jpg"
+    [wallpaper.last]
+    path = "/home/anand/Pictures/Wallpapers/roronoa-zoro-neon-swords-dark-desktop-wallpaper-variant_1k.jpg"
 
-[wallpaper.monitors.eDP-1]
-path = "/home/anand/Pictures/Wallpapers/miles-morales-spider-man-spider-verse-desktop-wallpaper-variant_1k.jpg"
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/anand/Pictures/Wallpapers/roronoa-zoro-neon-swords-dark-desktop-wallpaper-variant_1k.jpg"
 
-[widget.launcher]
-custom_image = "/home/anand/Nixos_config/Dockicon/NixOS.svg"
-custom_image_colorize = true
+    [wallpaper.monitors.eDP-1]
+    path = "/home/anand/Pictures/Wallpapers/roronoa-zoro-neon-swords-dark-desktop-wallpaper-variant_1k.jpg"

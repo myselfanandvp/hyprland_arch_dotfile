@@ -19,6 +19,8 @@ hl.config({
 	},
 })
 
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+
 hl.gesture({
 	fingers = 3,
 	direction = "horizontal",

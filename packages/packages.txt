@@ -1,0 +1,98 @@
+# One package per line. Official-repo vs AUR is detected automatically.
+# Delete or add lines as you like; "#" starts a comment.
+
+# --- base ---
+base-devel
+git
+github-cli
+openssh
+curl
+wget
+unzip
+
+# --- hyprland + noctalia ---
+hyprland
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+noctalia
+hyprpicker
+hyprshot
+rofi
+cliphist
+wl-clipboard
+swayosd
+brightnessctl
+playerctl
+libnotify
+qt5-wayland
+qt6-wayland
+qt6ct
+
+# --- audio, network, power ---
+pipewire
+pipewire-pulse
+wireplumber
+networkmanager
+bluez
+bluez-utils
+upower
+power-profiles-daemon
+
+# --- terminals, shell, editors ---
+kitty
+ghostty
+alacritty
+wezterm
+fish
+starship
+tmux
+herdr-bin
+neovim
+helix
+zed
+visual-studio-code-bin
+
+# --- cli tools ---
+eza
+bat
+fd
+ripgrep
+fzf
+yazi
+btop
+fastfetch
+lazygit
+lazydocker
+tealdeer
+hwinfo
+pacman-contrib
+reflector
+topgrade
+
+# --- dev ---
+nodejs
+npm
+python
+ruff
+docker
+docker-compose
+
+# --- apps ---
+google-chrome
+brave-bin
+firefox
+thunderbird
+luciole
+mpv
+yt-dlp
+zathura
+zathura-pdf-mupdf
+telegram-desktop
+
+# --- fonts, icons, theming ---
+ttf-jetbrains-mono
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji
+papirus-icon-theme
+python-pywalfox

@@ -1,0 +1,69 @@
+custom-shader = ./sonic_boom_cursor.glsl
+custom-shader = ./cursor_warp.glsl
+
+# ==========================================
+# Window Appearance
+# ==========================================
+
+window-padding-x = 2
+window-padding-y = 2
+window-padding-balance = true
+
+background-opacity = 0.90
+background-blur = true
+
+window-decoration = true
+confirm-close-surface = false
+
+
+# ==========================================
+# Font Configuration
+# ==========================================
+
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 13
+
+font-thicken = false
+
+font-style = Regular
+font-style-bold = Bold
+font-style-italic = Italic
+font-style-bold-italic = Bold Italic
+
+adjust-cell-height = 0
+
+
+# ==========================================
+# Cursor Configuration
+# ==========================================
+
+cursor-style = bar
+cursor-style-blink = true
+
+cursor-opacity = 1.0
+
+shell-integration-features = no-cursor
+
+
+# ==========================================
+# Tab Bar Aesthetics
+# ==========================================
+
+gtk-tabs-location = top
+gtk-wide-tabs = false
+
+# ==========================================
+# Theme
+# ==========================================
+
+theme = noctalia
+
+
+# ==========================================
+# Keybindings - Window Navigation
+# ==========================================
+
+keybind = ctrl+h=goto_split:left
+keybind = ctrl+j=goto_split:bottom
+keybind = ctrl+k=goto_split:top
+keybind = ctrl+l=goto_split:right
